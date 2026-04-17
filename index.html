@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Precio</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CONTENEDOR */
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TITULO */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 14px;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 5px rgba(102,126,234,0.5);
+}
+
+/* BOTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+/* RESULTADO */
+.resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f4f6ff;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.resultado span {
+    font-weight: bold;
+    color: #667eea;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de Precio</h2>
+
+    <div class="input-group">
+        <label>Precio en USD</label>
+        <input type="number" id="usd" step="0.01" placeholder="Ej: 10">
+    </div>
+
+    <div class="input-group">
+        <label>Tipo de Cambio</label>
+        <input type="number" id="tc" step="0.01" value="3.49">
+    </div>
+
+    <div class="input-group">
+        <label>Margen de Ganancia (%)</label>
+        <input type="number" id="margen" step="0.01" placeholder="Ej: 30">
+    </div>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let usd = parseFloat(document.getElementById("usd").value);
+    let tc = parseFloat(document.getElementById("tc").value);
+    let margen = parseFloat(document.getElementById("margen").value);
+
+    if (isNaN(usd) || isNaN(tc) || isNaN(margen)) {
+        document.getElementById("resultado").innerHTML = "Por favor completa todos los campos.";
+        return;
+    }
+
+    let precioIGV = usd * 1.18;
+    let precioSoles = precioIGV * tc;
+    let precioVenta = precioSoles * (1 + margen / 100);
+
+    document.getElementById("resultado").innerHTML =
+        "💰 Precio con IGV: <span>S/ " + precioIGV.toFixed(2) + "</span><br>" +
+        "💱 Precio en soles: <span>S/ " + precioSoles.toFixed(2) + "</span><br>" +
+        "📈 Precio de venta: <span>S/ " + precioVenta.toFixed(2) + "</span>";
+}
+</script>
+
+</body>
+</html>

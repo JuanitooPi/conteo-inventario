@@ -1,0 +1,32 @@
+.conteo-check {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn-sm {
+    margin: 0 2px;
+}
+
+#resultCount {
+    font-size: 1rem;
+    padding: 8px 15px;
+}
+
+/* Animación para cambios */
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0,123,255,0.1) !important;
+}
+
+/* Estilo para productos contados */
+tr:has(.conteo-check:checked) {
+    background-color: #d4edda !important;
+}
